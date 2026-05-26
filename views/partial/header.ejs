@@ -1,0 +1,30 @@
+<!-- Bootstrap CSS and JS for styling and components -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"> 
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script> 
+
+<!-- Custom styles for page background -->
+<style>
+  body {
+    background-image: url('/background.jpg'); /* Sets the image to be used as the background */
+    background-size: cover; /* Ensures the image covers the entire screen */
+    background-position: center; /* Centers the background image */
+    background-attachment: fixed; /* Keeps the background fixed during scrolling */
+  }
+</style>
+
+<!-- Main Navigation Bar -->
+<nav class="navbar bg-danger">
+  <!-- Brand/Logo section -->
+  <div class="bg-danger p-4">
+    <a href = '/' class="text-white h1 text-decoration-none">Lwin's Table Tennis Tracker </a>
+  </div>
+  <!-- Navigation links and welcome message -->
+  <div>
+    <!-- font-monospace changes the font style so that it looks nicer
+    fs-4 means font size - 4, can use values between 0 to 5 
+    fst-italic makes the font italic -->
+    <p class="text-white font-monospace fs-4 fst-italic">Welcome to Lwin's Personal TT records</p> 
+    <a href="/matches" class="btn btn-outline-light font-monospace fw-bold">Matches</a>
+    <a href="/add" class="btn btn-outline-light font-monospace fw-bold">Add Record</a>
+  </div> 
+</nav>

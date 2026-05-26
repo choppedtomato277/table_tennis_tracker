@@ -1,0 +1,41 @@
+    <%- include('./partial/header.ejs') %>
+
+    <%if (matches.length === 0) {%> <!-- Check if there are no matches to display -->
+        <div class ='alert alert-warning h4 mt-5 text-center fw-bold font-' >
+            <%=`There are currently no matches to display.`%>
+        </div>
+    <%} else {%> <!-- Display the matches table if matches exist -->
+        <table class = 'table'>
+        <thead>
+            <tr>
+                <th class ='bg-danger text-white'>#</th>
+                <th class ='bg-danger text-white'>Date</th>
+                <th class ='bg-danger text-white'>Opponent</th>
+                <th class ='bg-danger text-white'>Score</th>
+                <th class ='bg-danger text-white'>Result</th>
+                <th class ='bg-danger text-white'>Notes</th>
+                <th class ='bg-danger'></th>
+                <th class ='bg-danger'></th>
+            </tr>
+        </thead>
+        <tbody >
+            <%for (let i = 0; i < matches.length; i ++) {%> <!-- Loop through each match in the matches array -->
+                <tr >
+                <td><%=i+1%></td>
+                <td><%=matches[i].date%></td>
+                <td><%=matches[i].opponent%></td>
+                <td><%=matches[i].myscore%>-<%=matches[i].oppScore%></td>
+                <td><%if (matches[i].myscore > matches[i].oppScore){%> <!-- Determine if the match was a Win or Lose -->
+                    <%=`Win`%>
+                <%} else {%>
+                    <%=`Lose`%>  
+                    <%}%>
+                <td><%=matches[i].notes%></td>
+                <td><a href="/edit/<%=matches[i].id%>">Edit</a></td> <!-- Link to edit the specific match -->
+                <td><a href="/delete/<%=matches[i].id%>">Delete</a></td> <!-- Link to delete the specific match -->
+                </tr>
+            <%}%>
+        </tbody>
+    </table>
+    <%}%>
+    

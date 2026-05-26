@@ -1,0 +1,85 @@
+<%-include('./partial/header.ejs')%>
+<div class="container mt-4"> <!--  margin_top -->
+  
+  <!-- Stats Cards: Displays summary of total matches, wins, losses, and win rate -->
+  <div class="row mb-4"> <!-- margin bottom -->
+    <div class="col-md-3"> <!-- total is 12 md, here used 3 cuz we want 4 cols -->
+      <div class="card">
+        <div class="card-body">
+          <h5>Total Matches</h5>
+          <h2><%=wins+losses%></h2>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card">
+        <div class="card-body">
+          <h5>Wins</h5>
+          <h2><%=wins%></h2>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card">
+        <div class="card-body">
+          <h5>Losses</h5>
+          <h2><%=losses%></h2>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card ">
+        <div class="card-body">
+          <h5>Win Rate</h5>
+          <h2>
+            <%=Math.round((wins/(wins+losses))*100)%>%
+          </h2>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Recent Matches: Displays a table of the 5 most recent matches -->
+  <div class="card">
+    <div class="card-header">
+      <p class = 'h3'>Recent Matches</p>
+    </div>
+    <div class="card-body">
+      <table class="table">
+        
+        <%if (matches.length !== 0) {%>
+          <% const recentmatches = matches.slice(-5).reverse() %>  <!-- .slice(-5) grabs the last 5 items -->
+                                                                   <!-- .reverse() flips them so the newest is first -->
+
+          <tr>
+          <th>Date</th>
+          <th>Opponent</th>
+          <th>Score</th>
+          <th>Result</th>
+        </tr>
+            <%for (let y = 0; (y < recentmatches.length); y++){%> 
+          <tr>
+              <td><%=recentmatches[y].date%></td>
+              <td><%=recentmatches[y].opponent%></td>
+              <td><%=recentmatches[y].myscore%>-<%=recentmatches[y].oppScore%></td>
+              <%if (recentmatches[y].myscore > recentmatches[y].oppScore) {%>
+                <td class="text-success fw-bold">Win</td>
+              <%} else {%>
+                <td class="text-danger fw-bold">Lose</td>
+              <%}%>  
+          </tr>
+            <%}%>
+        <%} else {%>
+            <div class ='alert alert-warning h4 mt-5 text-center fw-bold font-' >
+            <%=`There are currently no matches to display.`%>
+            </div>
+          <%}%>
+      </table>
+    </div>
+  </div>
+  
+  <!-- Quick Actions: Provides a shortcut to add a new match -->
+  <div class="mt-3">
+    <a href="/add" class="btn btn-success">+ Add New Match</a>
+  </div>
+</div>

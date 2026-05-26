@@ -1,0 +1,41 @@
+
+<%- include('./partial/header.ejs') %>
+
+<div class="container mt-4">
+  <div class="card border-0">
+    <div class="card-body">
+      <!-- Form to update an existing match record -->
+      <form action = '/edit' method ='post'>
+        <!-- Hidden field to pass the match ID to the server -->
+        <input type ='hidden' name = 'id' value = <%=match.id%>>
+        <div class="mb-3">
+          <label class="form-label">Opponent</label>
+          <input type="text" name="opponent" class="form-control" required value="<%=match.opponent %>">
+        </div>
+        
+        <div class="row mb-3">
+          <div class="col-md-6">
+            <label class="form-label">My Score</label>
+            <input type="number" name="myscore" class="form-control" required value="<%=match.myscore %>">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Opponent Score</label>
+            <input type="number" name="oppScore" class="form-control" required value="<%=match.oppScore %>">
+          </div>
+        </div>
+        
+        <div class="mb-3">
+          <label class="form-label">Date</label>
+          <input type="date" name="date" class="form-control" required value="<%=match.date%>">
+        </div>
+        
+        <div class="mb-3">
+          <label class="form-label">Reflection Note</label>
+          <textarea name="notes" class="form-control" rows="3" required ><%=match.notes%></textarea>
+        </div>
+        
+        <button type="submit" class="btn btn-primary text-white">Edit Match</button>
+      </form>
+    </div>
+  </div>
+</div>

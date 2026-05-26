@@ -1,0 +1,39 @@
+<%- include('./partial/header.ejs') %> <!-- Include the shared header partial for consistent navigation -->
+
+<div class="container mt-4">
+  <div class="card border-0">
+    <div class="card-body">
+      <!-- Form submits data to the /add route using POST method to create a new match record -->
+      <form action = '/add' method ='post'>
+        
+        <div class="mb-3">
+          <label class="form-label">Opponent</label>
+          <input type="text" name="opponent" class="form-control" required placeholder="Enter opponent's name">
+        </div>
+        
+        <div class="row mb-3">
+          <div class="col-md-6">
+            <label class="form-label">My Score</label>
+            <input type="number" name="myscore" class="form-control" required placeholder="Your score">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Opponent Score</label>
+            <input type="number" name="oppScore" class="form-control" required placeholder="Opponent's score">
+          </div>
+        </div>
+        
+        <div class="mb-3">
+          <label class="form-label">Date</label>
+          <input type="date" name="date" class="form-control" required>
+        </div>
+        
+        <div class="mb-3">
+          <label class="form-label">Reflection Note</label>
+          <textarea name="notes" class="form-control" rows="3" placeholder="How was the match?" required></textarea>
+        </div>
+        
+        <button type="submit" class="btn btn-primary text-white">Submit Match</button> <!-- here submit is needed to actuall trigger the form action -->
+      </form>
+    </div>
+  </div>
+</div>
